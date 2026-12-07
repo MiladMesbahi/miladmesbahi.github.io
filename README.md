@@ -11,6 +11,7 @@ My personal website, built with [Astro](https://astro.build). Every research and
 | `src/content.config.ts` | The fields every entry must have. A missing or misspelled field fails the build and names the file. |
 | `src/site.ts` | Name, email, profile links, CV path. |
 | `src/pages/index.astro` | The homepage: introduction, background timeline, "Why robotics". |
+| `src/assets/logos/` | The small logos beside each background entry, as SVG files. To add one, save the SVG here, import it at the top of `index.astro`, and set it as that entry's `logo`. |
 | `src/pages/research/`, `src/pages/projects/` | The two list pages, and the route that renders each entry's page. |
 | `src/lib/entries.ts` | Which entries appear, in what order, and where they link. |
 | `src/layouts/`, `src/components/` | The page shell (header, footer), the entry page, cards, list rows. |

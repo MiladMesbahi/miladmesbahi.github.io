@@ -5,16 +5,23 @@ import Card from '../components/Card.astro';
 import { featured } from '../lib/entries';
 import { site } from '../site';
 import portrait from '../assets/portrait.jpg';
+import tree from '../assets/tree.jpg';
+import uw from '../assets/logos/uw.svg';
+import brinc from '../assets/logos/brinc.svg';
+import penn from '../assets/logos/penn.svg';
+import blueOrigin from '../assets/logos/blue-origin.svg';
+import nasa from '../assets/logos/nasa.svg';
+import ucla from '../assets/logos/ucla.svg';
 
 const selected = await featured();
 
 const background = [
-  { when: '2026 — Present', where: 'University of Washington', what: 'Ph.D., Computer Science' },
-  { when: '2026', where: 'BRINC Drones', what: 'Autonomy' },
-  { when: '2024 — 2026', where: 'University of Pennsylvania', what: 'M.S., Robotics' },
-  { when: '2025', where: 'Blue Origin', what: 'Guidance, navigation & control' },
-  { when: '2023', where: 'NASA JPL', what: 'Structural dynamics' },
-  { when: '2020 — 2024', where: 'UCLA', what: 'B.S., Mechanical Engineering' },
+  { when: '2026 — Present', where: 'University of Washington', what: 'Ph.D. Computer Science', logo: uw },
+  { when: '2026', where: 'BRINC Drones', what: 'Autonomy', logo: brinc },
+  { when: '2024 — 2026', where: 'University of Pennsylvania', what: 'M.S. Robotics', logo: penn },
+  { when: '2025', where: 'Blue Origin', what: 'Guidance, navigation & control', logo: blueOrigin },
+  { when: '2023', where: 'NASA JPL', what: 'Structural dynamics', logo: nasa },
+  { when: '2020 — 2024', where: 'University of California, Los Angeles', what: 'B.S. Mechanical Engineering', logo: ucla },
 ];
 ---
 
@@ -24,8 +31,9 @@ const background = [
       <p class="kicker">University of Washington / Personal Robotics Lab</p>
       <h1>{site.name}</h1>
       <p>
-        I am a first-year Ph.D. student in Computer Science at the University of Washington, advised by
-        Dr.&nbsp;Siddhartha Srinivasa.
+        I am a first-year Ph.D. student in Computer Science at the University of Washington in
+        the <a href="https://personalrobotics.cs.washington.edu/">Personal Robotics Lab</a>, advised by
+        Dr.&nbsp;<a href="https://goodrobot.ai/">Siddhartha Srinivasa</a>.
       </p>
       <p>
         I am interested in the mathematical foundations of robot learning. My research draws on ideas from optimal
@@ -33,7 +41,7 @@ const background = [
         environments in robust and intelligent ways.
       </p>
       <p>
-        Previously, I completed my M.S. in Robotics at Penn’s GRASP Lab, advised by Dr.&nbsp;George Pappas, and my B.S.
+        Previously, I completed my M.S. in Robotics at Penn’s GRASP Lab, advised by Dr.&nbsp;<a href="https://georgejpappas.org/">George Pappas</a>, and my B.S.
         in Mechanical Engineering at UCLA.
       </p>
       <p class="links">
@@ -60,7 +68,10 @@ const background = [
         background.map((item) => (
           <li class="row">
             <span class="row-date">{item.when}</span>
-            <p class="row-title">{item.where}</p>
+            <p class="row-title">
+              <Image class="row-logo" src={item.logo} alt="" />
+              {item.where}
+            </p>
             <span class="row-org">{item.what}</span>
           </li>
         ))
@@ -70,29 +81,37 @@ const background = [
 
   <section>
     <h2>Why robotics</h2>
-    <div class="prose">
-      <p>
-        I have always been fascinated by how the physical form and behavior of living systems have evolved together
-        to meet the demands of their environments. An ant colony functions as an intelligent network of agents,
-        coordinating and adapting through local interactions and chemical signals left in its surroundings. An
-        octopus owes much of its dexterity to the mechanics of its soft arms and the distributed nature of its nervous
-        system, a design well suited to the complex underwater terrain it operates in.
-      </p>
-      <p>
-        In robotics, we have the creative freedom to design both the physical form of a system and how it learns and
-        behaves. I am interested in making these choices jointly, with feedback from the environment driving
-        adaptation. I strive to approach my research from a full stack perspective, grounded in mathematics and
-        extending across hardware and software, to build robots that help people and the ecosystems we depend on
-        flourish together.
-      </p>
-      <figure class="quote">
-        <blockquote>
-          “Almost every problem that you come across is befuddled with all kinds of extraneous data … if you can
-          bring this problem down into the main issues, you can see more clearly what you are trying to do and
-          perhaps find a solution.”
-        </blockquote>
-        <figcaption>— Claude Shannon</figcaption>
-      </figure>
+    <div class="why">
+      <div class="prose">
+        <p>
+          I have always been fascinated by how the physical form and behavior of living systems evolve together to
+          meet the demands of their environments. An ant colony functions as an intelligent network of agents,
+          coordinating and adapting through local interactions and chemical signals left in its surroundings. An
+          octopus owes much of its dexterity to the mechanics of its soft arms and the distributed nature of its nervous
+          system, a combination well suited to the complex underwater terrain it navigates.
+        </p>
+        <p>
+          What takes evolution millions of years to shape and refine, we have the creative freedom to design
+          deliberately in robotics. I am particularly interested in the joint design of hardware and learning
+          algorithms, with feedback from the environment driving adaptation. I strive to approach this challenge from a
+          full-stack perspective, spanning theory, software, and hardware, to build robots that help people and the
+          ecosystems we depend on flourish together.
+        </p>
+        <figure class="quote">
+          <blockquote>
+            “Almost every problem that you come across is befuddled with all kinds of extraneous data … if you can
+            bring this problem down into the main issues, you can see more clearly what you are trying to do and
+            perhaps find a solution.”
+          </blockquote>
+          <figcaption>— Claude Shannon</figcaption>
+        </figure>
+      </div>
+      <Image
+        class="why-photo"
+        src={tree}
+        width={720}
+        alt="A red-barked madrona tree on a shoreline, with calm blue water and forested hills behind it."
+      />
     </div>
   </section>
 </Base>
