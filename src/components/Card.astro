@@ -1,0 +1,33 @@
+---
+// A picture-topped card for an entry; the whole card is the link.
+// The picture is the entry's `cover`; without one, a blank box. Its shape is set
+// in CSS: cropped to 3:2, or to a square on the homepage.
+// Its alt text is empty because the title right below it says what it shows.
+import { Image } from 'astro:assets';
+import { href, kicker, type Entry } from '../lib/entries';
+
+interface Props {
+  entry: Entry;
+  label?: string; // replaces the default kicker, e.g. just the year
+}
+
+const { entry, label = kicker(entry) } = Astro.props;
+const { title, summary, org, tags, cover } = entry.data;
+const link = href(entry);
+const external = link?.startsWith('http');
+const footer = org ?? tags.join(' · ');
+---
+
+<article class="card">
+  {
+    cover ? (
+      <Image class="cover" src={cover} alt="" width={720} />
+    ) : (
+      <div class="slot" data-kind="figure"></div>
+    )
+  }
+  <p class="kicker">{label}</p>
+  <h3>{link ? <a href={link}>{title}{external && '\u00a0↗'}</a> : title}</h3>
+  <p class="summary">{summary}</p>
+  {footer && <p class="meta">{footer}</p>}
+</article>

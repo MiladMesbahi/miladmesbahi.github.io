@@ -1,0 +1,22 @@
+---
+// One line of a compact list: year, title and summary, organization.
+import { href, type Entry } from '../lib/entries';
+
+interface Props {
+  entry: Entry;
+}
+
+const { entry } = Astro.props;
+const { title, summary, org, date, ongoing } = entry.data;
+const link = href(entry);
+const external = link?.startsWith('http');
+---
+
+<li class="row">
+  <span class="row-date">{ongoing ? 'Ongoing' : date.getUTCFullYear()}</span>
+  <div>
+    <p class="row-title">{link ? <a href={link}>{title}{external && '\u00a0↗'}</a> : title}</p>
+    <p class="summary">{summary}</p>
+  </div>
+  {org && <span class="row-org">{org}</span>}
+</li>

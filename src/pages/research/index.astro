@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import Row from '../../components/Row.astro';
+import Authors from '../../components/Authors.astro';
+import Links from '../../components/Links.astro';
+import { entries, href } from '../../lib/entries';
+
+const research = await entries('research');
+const ongoing = research.filter((entry) => entry.data.ongoing);
+const publications = research.filter((entry) => entry.data.paper);
+const earlier = research.filter((entry) => !entry.data.ongoing && !entry.data.paper);
+---
+
+<Base title="Research">
+  <header class="page-header">
+    <h1>Research</h1>
+    <p class="lead">What I’m working on now, what I’ve published, and some earlier research.</p>
+  </header>
+
+  {
+    ongoing.length > 0 && (
+      <section>
+        <h2>Ongoing</h2>
+        <ul class="rows">
+          {ongoing.map((entry) => <Row entry={entry} />)}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    publications.length > 0 && (
+      <section>
+        <h2>Publications</h2>
+        <ul class="rows">
+          {publications.map((entry) => (
+            <li class="pub">
+              <p class="row-title">
+                <a href={href(entry)}>{entry.data.paper?.title}</a>
+              </p>
+              <p class="summary">
+                <Authors authors={entry.data.paper?.authors ?? ''} />
+              </p>
+              <p class="meta">{entry.data.paper?.venue}</p>
+              <Links links={entry.data.links} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    earlier.length > 0 && (
+      <section>
+        <h2>Earlier research</h2>
+        <ul class="rows">
+          {earlier.map((entry) => <Row entry={entry} />)}
+        </ul>
+      </section>
+    )
+  }
+</Base>

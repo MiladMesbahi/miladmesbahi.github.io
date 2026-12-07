@@ -1,0 +1,18 @@
+---
+// An entry's links ("GitHub ↗", "Report (PDF) ↗"); a link without href is plain text.
+import type { Entry } from '../lib/entries';
+
+interface Props {
+  links: Entry['data']['links'];
+}
+
+const { links } = Astro.props;
+---
+
+{
+  links.length > 0 && (
+    <p class="links">
+      {links.map((link) => (link.href ? <a href={link.href}>{link.label}{'\u00a0↗'}</a> : <span>{link.label}</span>))}
+    </p>
+  )
+}

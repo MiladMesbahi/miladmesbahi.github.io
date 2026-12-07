@@ -1,0 +1,13 @@
+---
+// An author list with my name in bold.
+import { site } from '../site';
+
+interface Props {
+  authors: string;
+}
+
+const [before, after] = Astro.props.authors.split(site.citationName);
+const name = site.citationName.replaceAll(' ', '\u00a0'); // keep "M. Mesbahi" on one line
+---
+
+{after === undefined ? before : <>{before}<strong>{name}</strong>{after}</>}

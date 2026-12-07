@@ -1,0 +1,13 @@
+---
+import Entry from '../../layouts/Entry.astro';
+import { entries, hasPage } from '../../lib/entries';
+
+export async function getStaticPaths() {
+  const research = await entries('research');
+  return research.filter(hasPage).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+---
+
+<Entry entry={entry} />

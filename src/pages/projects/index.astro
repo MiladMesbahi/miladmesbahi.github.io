@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import Row from '../../components/Row.astro';
+import { entries } from '../../lib/entries';
+
+const projects = await entries('projects');
+const inGroup = (group: string) => projects.filter((entry) => entry.data.group === group);
+const robotics = inGroup('robotics');
+const industry = inGroup('industry');
+---
+
+<Base title="Projects">
+  <header class="page-header">
+    <h1>Projects</h1>
+    <p class="lead">
+      Selected robotics and learning projects from graduate school, industry work, and earlier mechanical engineering
+      at UCLA.
+    </p>
+  </header>
+
+  <section>
+    <h2>Selected projects</h2>
+    <div class="grid grid-3">
+      {robotics.map((entry) => <Card entry={entry} label={String(entry.data.date.getUTCFullYear())} />)}
+    </div>
+  </section>
+
+  <section>
+    <h2>Industry</h2>
+    <ul class="rows">
+      {industry.map((entry) => <Row entry={entry} />)}
+    </ul>
+  </section>
+</Base>

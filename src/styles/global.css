@@ -1,0 +1,571 @@
+/* The whole design system: one palette, two typefaces (IBM Plex Mono for
+   headings, navigation, and metadata; IBM Plex Sans for reading), thin rules.
+   Values follow the redesign spec, except light-mode --muted, darkened from
+   #797d7c so small metadata text meets WCAG AA contrast (4.6:1, not 4.0:1). */
+
+:root {
+  --paper: #fafaf8;
+  --ink: #202220;
+  --muted: #6f7372;
+  --accent: #32675e;
+  --rule: color-mix(in srgb, var(--ink) 14%, transparent);
+  --wash: color-mix(in srgb, var(--ink) 4%, transparent);
+
+  --page: 70rem; /* 1120px content width */
+  --measure: 45rem; /* 720px reading width */
+  --gutter: clamp(1.25rem, 5vw, 2.5rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141716;
+    --ink: #e3e6e3;
+    --muted: #959d98;
+    --accent: #86b5a5;
+  }
+}
+
+/* Base */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.65 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: clamp(2rem, 1.6rem + 1.4vw, 2.5rem);
+  letter-spacing: -0.02em;
+}
+
+p,
+ul,
+figure,
+blockquote {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+strong {
+  font-weight: 600;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.wrap {
+  max-width: calc(var(--page) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Header and footer */
+
+.site-header {
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block: 1.25rem;
+  font-family: var(--font-mono);
+}
+
+.site-name {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.site-mark {
+  margin-right: 3ch; /* reads "[m]   Milad N. Mesbahi" */
+}
+
+.site-header nav {
+  display: flex;
+  gap: 1.75rem;
+  font-size: 0.875rem;
+}
+
+.site-header nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-header nav a:hover,
+.site-header nav a[aria-current] {
+  color: var(--ink);
+}
+
+.site-header nav a[aria-current] {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.5em;
+}
+
+.site-footer {
+  margin-top: 7rem;
+  border-top: 1px solid var(--rule);
+}
+
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 1.5rem 2.5rem;
+  color: var(--muted);
+  font: 0.8125rem/1.5 var(--font-mono);
+}
+
+/* Small text: labels, metadata, links */
+
+.kicker,
+.meta,
+.crumb,
+.links,
+.row-date,
+.row-org {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.kicker {
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.meta,
+.crumb,
+.links span,
+.row-date,
+.row-org {
+  color: var(--muted);
+}
+
+.crumb {
+  text-decoration: none;
+}
+
+.crumb:hover {
+  color: var(--ink);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.lead {
+  font-size: 1.1875rem;
+  line-height: 1.55;
+}
+
+.summary {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+/* Page sections */
+
+section {
+  margin-top: 5rem;
+}
+
+section > h2 {
+  margin-bottom: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 70%, transparent);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.page-header {
+  max-width: var(--measure);
+  padding-top: clamp(3rem, 8vw, 5rem);
+}
+
+.page-header h1 {
+  margin-bottom: 1rem;
+}
+
+/* Homepage introduction */
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 40rem) auto;
+  justify-content: space-between;
+  gap: 2rem 4rem;
+  padding-top: clamp(3rem, 8vw, 5.5rem);
+}
+
+.intro h1 {
+  margin: 0.75rem 0 1.5rem;
+  font-size: clamp(2.25rem, 1.75rem + 1.6vw, 2.75rem);
+}
+
+.intro-text p:not(.kicker, .links) {
+  font-size: 1.125rem;
+}
+
+.intro-text p + p {
+  margin-top: 0.9em;
+}
+
+.intro .links {
+  margin-top: 1.75rem;
+}
+
+.portrait {
+  width: 15rem;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 2px;
+  margin-top: 2.25rem;
+}
+
+@media (max-width: 46rem) {
+  .intro {
+    grid-template-columns: 1fr;
+  }
+
+  .portrait {
+    grid-row: 1;
+    width: 8.5rem;
+    margin-top: 0;
+  }
+}
+
+/* Blank slot where a figure or video will go. Its label comes from data-kind;
+   data-was records the image or video that used to be in that spot. */
+
+.slot {
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 3 / 2;
+  padding: 0.6rem 0.75rem;
+  background: var(--wash);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+
+.slot::after {
+  content: attr(data-kind);
+  color: var(--muted);
+  font: 0.6875rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.slot[data-kind='video'] {
+  aspect-ratio: 16 / 9;
+}
+
+/* Cards */
+
+.grid {
+  display: grid;
+  gap: 3rem 2rem;
+}
+
+.grid-3 {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+}
+
+.card {
+  position: relative;
+}
+
+.card .slot,
+.card .cover {
+  margin-bottom: 1.125rem;
+}
+
+.card .cover {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+/* Homepage Selected work: a square picture beside the text, two cards per row on
+   wide screens, one per row below that, and small thumbnails on phones. */
+.grid-selected {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem 2.5rem;
+}
+
+.grid-selected .card {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  grid-template-rows: auto auto auto 1fr; /* text stays at the top, beside the picture */
+  column-gap: 1.5rem;
+}
+
+.grid-selected .card > * {
+  grid-column: 2;
+}
+
+.grid-selected .cover,
+.grid-selected .slot {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  aspect-ratio: 1;
+  margin: 0;
+}
+
+@media (max-width: 62rem) {
+  .grid-selected {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 34rem) {
+  .grid-selected .card {
+    grid-template-columns: 7rem minmax(0, 1fr);
+    column-gap: 1rem;
+  }
+}
+
+.card .kicker {
+  margin-bottom: 0.4rem;
+}
+
+.card h3 {
+  margin-bottom: 0.35rem;
+  font-size: 1.0625rem;
+}
+
+.card h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* The whole card is the link. */
+.card h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.card:hover h3 a {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+}
+
+.card .meta {
+  margin-top: 0.6rem;
+}
+
+/* Compact rows: year, title and summary, organization */
+
+.rows {
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr) minmax(0, 18rem);
+  gap: 0.25rem 2rem;
+  align-items: baseline;
+  padding-block: 1.1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.row-title {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.row-title a {
+  color: var(--ink);
+  text-decoration-color: var(--rule);
+}
+
+.row-title a:hover {
+  text-decoration-color: var(--accent);
+}
+
+.row .summary {
+  margin-top: 0.2rem;
+}
+
+.row-org {
+  text-align: right;
+}
+
+@media (max-width: 46rem) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .row-org {
+    text-align: left;
+  }
+}
+
+/* Research page */
+
+.pub {
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.pub > * + * {
+  margin-top: 0.35rem;
+}
+
+/* Entry pages */
+
+.entry-header {
+  max-width: var(--measure);
+  margin-bottom: 2.5rem;
+  padding-block: clamp(2.5rem, 6vw, 4rem) 2rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.entry-header h1 {
+  margin: 1.25rem 0 1rem;
+}
+
+.entry-header .lead {
+  color: var(--muted);
+}
+
+.entry-header .citation {
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+}
+
+.entry-header .meta {
+  margin-top: 1rem;
+}
+
+.entry-header .links {
+  margin-top: 0.5rem;
+}
+
+.prose {
+  max-width: var(--measure);
+}
+
+.prose > * + * {
+  margin-top: 1.1em;
+}
+
+.prose h2 {
+  margin-top: 2.5em;
+  font-size: 1.25rem;
+}
+
+.prose ul {
+  padding-left: 1.25rem;
+}
+
+.prose li + li {
+  margin-top: 0.5em;
+}
+
+/* Pictures, videos, and the blank boxes they replace get the same room. */
+.prose .slot,
+.prose iframe,
+.prose p:has(> img) {
+  margin-block: 2.25rem;
+}
+
+.prose img {
+  width: auto; /* with max-height, keeps tall pictures in proportion */
+  max-height: 32rem;
+  border-radius: 2px;
+}
+
+/* Pictures on consecutive lines form a grid: two across, one on phones. */
+.prose p:has(> img + img) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+/* A video pasted as YouTube's embed code (Share → Embed): full width, 16:9. */
+.prose iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 2px;
+}
+
+.quote {
+  margin-top: 2.5rem;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--accent);
+}
+
+.quote blockquote {
+  font-style: italic;
+}
+
+.quote figcaption {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font: 0.8125rem/1.5 var(--font-mono);
+}

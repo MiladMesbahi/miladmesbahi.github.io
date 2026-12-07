@@ -1,0 +1,41 @@
+---
+// The page for one research or project entry.
+import { render } from 'astro:content';
+import Base from './Base.astro';
+import Authors from '../components/Authors.astro';
+import Links from '../components/Links.astro';
+import { kicker, type Entry } from '../lib/entries';
+
+interface Props {
+  entry: Entry;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, summary, org, tags, links } = entry.data;
+const paper = entry.collection === 'research' ? entry.data.paper : undefined;
+const parent = entry.collection === 'research' ? 'Research' : 'Projects';
+const meta = [kicker(entry), org, ...tags].filter(Boolean).join(' · ');
+---
+
+<Base title={title} description={summary}>
+  <article>
+    <header class="entry-header">
+      <a class="crumb" href={`/${entry.collection}/`}>← {parent}</a>
+      <h1>{title}</h1>
+      <p class="lead">{summary}</p>
+      {
+        paper && (
+          <p class="citation">
+            {paper.title}. <Authors authors={paper.authors} />.
+          </p>
+        )
+      }
+      <p class="meta">{meta}</p>
+      <Links links={links} />
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Base>

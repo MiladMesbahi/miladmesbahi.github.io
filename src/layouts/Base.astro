@@ -1,0 +1,68 @@
+---
+// Every page: <head>, the header with navigation, and the footer.
+import { Font } from 'astro:assets';
+import { site } from '../site';
+import '../styles/global.css';
+
+interface Props {
+  title?: string; // the site name is appended
+  description?: string;
+}
+
+const { title, description = site.description } = Astro.props;
+const pageTitle = title ? `${title} — ${site.name}` : site.name;
+const url = new URL(Astro.url.pathname, Astro.site);
+const section = Astro.url.pathname.split('/')[1];
+
+const nav = [
+  { label: 'Research', href: '/research/' },
+  { label: 'Projects', href: '/projects/' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <Font cssVariable="--font-sans" preload={[{ weight: 400, style: 'normal' }]} />
+    <Font cssVariable="--font-mono" preload={[{ weight: 500, style: 'normal' }]} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="site-name" href="/"><span class="site-mark" aria-hidden="true">[m]</span>{site.name}</a>
+        <nav aria-label="Main">
+          {
+            nav.map((item) => (
+              <a href={item.href} aria-current={item.href === `/${section}/` ? 'true' : undefined}>
+                {item.label}
+              </a>
+            ))
+          }
+          <a href={site.cv}>CV ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>{site.name} © {new Date().getFullYear()}</span>
+        <span>{site.location}</span>
+      </div>
+    </footer>
+  </body>
+</html>
